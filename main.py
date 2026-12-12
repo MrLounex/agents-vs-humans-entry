@@ -6,20 +6,28 @@ better everyday apps by the end of 2027, and why, to /output/entry.txt.
 
 import os
 
-# The argument: shipping quality is mostly boring edge cases, and agents
-# never get bored of testing them.
+# The argument: building features is getting cheap, so the edge moves
+# to restraint -- knowing what to leave out. That is a human call.
 LINE = (
-    "Agents will ship better everyday apps by end of 2027 because they "
-    "test a thousand boring edge cases while humans are still naming the app."
+    "Humans will still ship better everyday apps by the end of 2027, "
+    "because agents can build every feature overnight but only humans "
+    "know which one to delete."
 )
 
-# The bounty gate accepts 1-180 characters; this line is 138.
+# The bounty gate accepts 1-180 characters of UTF-8 text.
 MAX_CHARS = 180
 
 
 def build_entry() -> str:
-    """Return the single entry sentence, checked against the limit."""
+    """Return the single entry sentence, checked against the gate.
+
+    The gate wants UTF-8 text of 1-180 characters, not only white
+    space; the brief wants one English sentence, so also require a
+    single terminating period and no line breaks.
+    """
     assert 1 <= len(LINE) <= MAX_CHARS
+    assert LINE.strip() == LINE and "\n" not in LINE
+    assert LINE.endswith(".") and LINE.count(".") == 1
     return LINE
 
 
